@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaySquad - Learn English with Confidence</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="dark-theme">
+    <!-- Animated Background Canvas -->
+    <canvas id="backgroundCanvas"></canvas>
+
+    <!-- Theme Toggle -->
+    <div class="controls-container">
+        <div class="theme-toggle">
+            <button id="themeToggle" class="theme-btn">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+        <div class="lang-toggle">
+            <button id="langToggle" class="lang-btn">
+                AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2 data-key="nav_logo">SaySquad</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" data-key="nav_home">Home</a></li>
+                <li><a href="#why-learn" data-key="nav_why">Why Learn</a></li>
+                <li><a href="#our-courses" data-key="nav_courses">Our Courses</a></li>
+                <li><a href="#testimonials" data-key="nav_testimonials">Testimonials</a></li>
+                <li><a href="#pricing" data-key="nav_pricing">Pricing</a></li>
+                <li><a href="#demo" data-key="nav_demo">Free Demo</a></li>
+                <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title" data-key="hero_title_container">
+                    <span id="typewriter-text"></span><span class="typing-cursor"></span>
+                </h1>
+                <p class="hero-subtitle" data-key="hero_subtitle">
+                    Your journey to fluent English starts with one click. Join our community and let's write your success story!
+                </p>
+                <div class="hero-buttons">
+                    <button id="openAssessmentModalBtn" class="btn btn-primary">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span data-key="hero_button_book">Book a Free Session to Specify Your English Level</span>
+                    </button>
+                    <button id="scrollToDemoBtn" class="btn btn-secondary">
+                        <i class="fas fa-play"></i>
+                        <span data-key="hero_button_demo">Try Free Demo</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-elements">
+                    <div class="floating-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                    <div class="floating-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 18 15.3 15.3 0 0 1-4 18 15.3 15.3 0 0 1-4-18 15.3 15.3 0 0 1 4-18z"></path></svg>
+                    </div>
+                    <div class="floating-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <div class="floating-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner">
+        <div class="promo-content">
+            <div class="promo-offer">
+                <h3 data-key="promo_offer_title">🎉 Limited Time Offer!</h3>
+                <p data-key="promo_offer_text">Get <span class="highlight">50% off</span> your first month</p>
+            </div>
+            <div class="featured-teacher">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Featured Teacher">
+                <div>
+                    <h4 data-key="promo_teacher_title">Teacher of the Month</h4>
+                    <p data-key="promo_teacher_name">Sarah Johnson - 4.9⭐</p>
+                </div>
+            </div>
+            <button class="btn btn-accent" onclick="openBookingModal()" data-key="promo_button">
+                Claim Your Discount
+            </button>
+        </div>
+    </section>
+
+    <!-- Why Learn English Section -->
+    <section id="why-learn" class="why-learn">
+        <div class="container">
+            <h2 class="section-title" data-key="why_title">Why Learn English with SaySquad?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 data-key="feature1_title">Expert Native Tutors</h3>
+                    <p data-key="feature1_text">Learn from certified native English speakers with years of teaching experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 data-key="feature2_title">Flexible Scheduling</h3>
+                    <p data-key="feature2_text">Book lessons 24/7 with tutors available in all time zones.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-key="feature3_title">Personalized Learning</h3>
+                    <p data-key="feature3_text">Customized curriculum based on your goals and current level.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 data-key="feature4_title">Proven Results</h3>
+                    <p data-key="feature4_text">95% of our students improve their English level within 3 months.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-key="testimonials_title">What Our Students Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p data-key="testimonial1_text">"Squad helped me gain confidence in speaking English. My tutor was amazing and the lessons were always engaging!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&h=50&fit=crop&crop=face" alt="Maria">
+                        <div>
+                            <h4 data-key="testimonial1_name">Maria Santos</h4>
+                            <p data-key="testimonial1_detail">Brazil • Intermediate Level</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p data-key="testimonial2_text">"The personalized approach made all the difference. I went from basic to advanced in just 6 months!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="Ahmed">
+                        <div>
+                            <h4 data-key="testimonial2_name">Ahmed Hassan</h4>
+                            <p data-key="testimonial2_detail">Egypt • Advanced Level</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p data-key="testimonial3_text">"Best investment I've made for my career. The business English course opened so many opportunities!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt="Yuki">
+                        <div>
+                            <h4 data-key="testimonial3_name">Yuki Tanaka</h4>
+                            <p data-key="testimonial3_detail">Japan • Business English</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Courses Section -->
+    <section id="our-courses" class="our-courses">
+        <div class="container">
+            <h2 class="section-title" data-key="courses_title">Our Courses</h2>
+            <p class="section-subtitle" data-key="courses_subtitle">Choose the course that will help you achieve your dream in the right way!</p>
+            <div class="courses-grid">
+                <!-- Course Card 1 -->
+                <div class="course-card">
+                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=400" alt="Course 3in1 Image">
+                    <div class="course-content">
+                        <h3 data-key="course1_title">3in1 Course</h3>
+                        <p data-key="course1_desc">A comprehensive course to master English from scratch.</p>
+                        <button class="btn btn-primary" onclick="openCourseModal('3in1')">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title" data-key="pricing_title">Choose Your Plan</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 data-key="plan1_title">Starter</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">29</span>
+                            <span class="period" data-key="plan_period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li data-key="plan1_feature1"><i class="fas fa-check"></i> 4 lessons per month</li>
+                        <li data-key="plan1_feature2"><i class="fas fa-check"></i> Basic materials</li>
+                        <li data-key="plan1_feature3"><i class="fas fa-check"></i> Email support</li>
+                        <li data-key="plan1_feature4"><i class="fas fa-check"></i> Progress tracking</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openBookingModal()" data-key="plan_button">Get Started</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge" data-key="plan_badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3 data-key="plan2_title">Pro</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">59</span>
+                            <span class="period" data-key="plan_period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li data-key="plan2_feature1"><i class="fas fa-check"></i> 8 lessons per month</li>
+                        <li data-key="plan2_feature2"><i class="fas fa-check"></i> Premium materials</li>
+                        <li data-key="plan2_feature3"><i class="fas fa-check"></i> Priority support</li>
+                        <li data-key="plan2_feature4"><i class="fas fa-check"></i> Advanced tracking</li>
+                        <li data-key="plan2_feature5"><i class="fas fa-check"></i> Group sessions</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openBookingModal()" data-key="plan_button">Get Started</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 data-key="plan3_title">Premium</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">99</span>
+                            <span class="period" data-key="plan_period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li data-key="plan3_feature1"><i class="fas fa-check"></i> 12 lessons per month</li>
+                        <li data-key="plan3_feature2"><i class="fas fa-check"></i> All materials</li>
+                        <li data-key="plan3_feature3"><i class="fas fa-check"></i> 24/7 support</li>
+                        <li data-key="plan3_feature4"><i class="fas fa-check"></i> Full tracking</li>
+                        <li data-key="plan3_feature5"><i class="fas fa-check"></i> Private sessions</li>
+                        <li data-key="plan3_feature6"><i class="fas fa-check"></i> Certificate</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openBookingModal()" data-key="plan_button">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2 class="section-title" data-key="demo_title">Try a Free Demo Lesson</h2>
+            <div class="demo-content">
+                <div class="demo-video">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p data-key="demo_video_text">Watch our intro video</p>
+                    </div>
+                </div>
+                <div class="demo-form">
+                    <h3 data-key="demo_form_title">Book Your Free Trial</h3>
+                    <form id="demoForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" data-key="form_name_placeholder" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" data-key="form_email_placeholder" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" data-key="form_level_placeholder">Select Your Level</option>
+                                <option value="beginner" data-key="form_level_beginner">Beginner</option>
+                                <option value="intermediate" data-key="form_level_intermediate">Intermediate</option>
+                                <option value="advanced" data-key="form_level_advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Tell us about your goals (optional)" data-key="form_goals_placeholder"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-gift"></i>
+                            <span data-key="demo_form_button">Get Free Trial</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & FAQ Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" data-key="contact_title">Contact & FAQ</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 data-key="contact_info_title">Get in Touch</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4 data-key="contact_email_title">Email</h4>
+                            <p>hello@squadenglish.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4 data-key="contact_phone_title">Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4 data-key="contact_hours_title">Support Hours</h4>
+                            <p data-key="contact_hours_text">24/7 Available</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-section">
+                    <h3 data-key="faq_title">Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4 data-key="faq1_question">How do I choose the right tutor?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-key="faq1_answer">You can browse tutor profiles, read reviews, and even schedule a free consultation to find the perfect match for your learning style.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4 data-key="faq2_question">What if I need to cancel a lesson?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-key="faq2_answer">You can cancel up to 24 hours before your lesson without any charges. Late cancellations may incur a small fee.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4 data-key="faq3_question">Do you offer group lessons?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-key="faq3_answer">Yes! We offer both individual and group lessons. Group lessons are a great way to practice with other students and reduce costs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-key="footer_logo">SaySquad</h3>
+                    <p data-key="footer_tagline">Empowering students worldwide to speak English with confidence.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="footer_links_title">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-key="nav_home">Home</a></li>
+                        <li><a href="#why-learn" data-key="nav_why">Why Learn</a></li>
+                        <li><a href="#pricing" data-key="nav_pricing">Pricing</a></li>
+                        <li><a href="#demo" data-key="nav_demo">Demo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="footer_support_title">Support</h4>
+                    <ul>
+                        <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+                        <li><a href="#" data-key="footer_help">Help Center</a></li>
+                        <li><a href="#" data-key="footer_privacy">Privacy Policy</a></li>
+                        <li><a href="#" data-key="footer_terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="footer_newsletter_title">Newsletter</h4>
+                    <p data-key="footer_newsletter_text">Stay updated with our latest offers and tips!</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" data-key="form_email_placeholder">
+                        <button class="btn btn-primary" data-key="footer_subscribe_button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-key="footer_copyright">&copy; 2024 SaySquad English Learning. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Course Details Modal -->
+    <div id="courseDetailsModal" class="modal course-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="course-modal-container">
+                <div class="course-modal-sidebar">
+                    <div class="course-modal-tabs">
+                        <button class="tab-link active" onclick="switchCourseTab('3in1')">
+                            <h3 data-key="modal3in1_title">3IN1 Program</h3>
+                        </button>
+                    </div>
+                </div>
+                <div class="course-modal-main-content">
+                    <div class="course-content-area">
+                        <!-- 3in1 Course Content -->
+                        <div id="tab-3in1" class="tab-content active">
+                            <div class="course-header">
+                                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=400" alt="3in1 Course Details">
+                                <div class="course-header-text">
+                                    <h2 data-key="modal3in1_title">3IN1 Program</h2>
+                                    <p data-key="modal3in1_p1">The first special private program from SaySquad will help you speak English fluently from zero.</p>
+                                </div>
+                            </div>
+                            <div class="course-features-area">
+                                <p data-key="modal3in1_p2">The program is suitable for those who want to practice English every day in different ways, through:</p>
+                                <div class="course-feature">
+                                    <span class="feature-number">1</span>
+                                    <div>
+                                        <h4 data-key="modal3in1_feature1_title">Group Sessions</h4>
+                                        <p data-key="modal3in1_feature1_desc">Practice with other students to break the fear barrier and speak confidently, with 8 interactive sessions monthly, where each session is interactive and lively.</p>
+                                    </div>
+                                </div>
+                                <div class="course-feature">
+                                    <span class="feature-number">2</span>
+                                    <div>
+                                        <h4 data-key="modal3in1_feature2_title">Private Sessions</h4>
+                                        <p data-key="modal3in1_feature2_desc">Our goal is practice and more practice. We offer you 30 minutes of private lessons monthly with the coach to talk about any topic you like from your daily life.</p>
+                                    </div>
+                                </div>
+                                <div class="course-feature">
+                                    <span class="feature-number">3</span>
+                                    <div>
+                                        <h4 data-key="modal3in1_feature3_title">American Accent</h4>
+                                        <p data-key="modal3in1_feature3_desc">The American accent is like a superpower in the job market and will distinguish you. Our goal is to improve your accent clearly through 4 monthly tasks. In each session or task, you will receive detailed feedback
+                                            on the points you need to work on, presence and attendance.</p>
+                                    </div>
+                                </div>
+                                <p data-key="modal3in1_p3">With the Pro English guarantee, you can assess your level for free now or if you have booked 8 levels.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="course-booking-sidebar">
+                        <h3 data-key="booking_title">Book Your Lesson</h3>
+                        <form id="courseBookingForm">
+                            <div class="form-group">
+                                <label data-key="booking_tutor_label">Select Tutor</label>
+                                <select required>
+                                    <option value="" data-key="booking_tutor_placeholder">Choose a tutor</option>
+                                    <option value="sarah">Sarah Johnson - Conversational English</option>
+                                    <option value="mike">Mike Chen - Business English</option>
+                                    <option value="emma">Emma Wilson - Academic English</option>
+                                    <option value="david">David Rodriguez - IELTS Preparation</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="booking_date_label">Select Date</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="booking_time_label">Select Time</label>
+                                <select required>
+                                    <option value="" data-key="booking_time_placeholder">Choose time</option>
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="booking_type_label">Lesson Type</label>
+                                <select required>
+                                    <option value="" data-key="booking_type_placeholder">Select lesson type</option>
+                                    <option value="conversation">Conversation Practice</option>
+                                    <option value="grammar">Grammar Focus</option>
+                                    <option value="pronunciation">Pronunciation</option>
+                                    <option value="business">Business English</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" data-key="booking_button">Confirm Booking</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-key="booking_title">Book Your Lesson</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label data-key="booking_tutor_label">Select Tutor</label>
+                    <select required>
+                        <option value="" data-key="booking_tutor_placeholder">Choose a tutor</option>
+                        <option value="sarah">Sarah Johnson - Conversational English</option>
+                        <option value="mike">Mike Chen - Business English</option>
+                        <option value="emma">Emma Wilson - Academic English</option>
+                        <option value="david">David Rodriguez - IELTS Preparation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-key="booking_date_label">Select Date</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label data-key="booking_time_label">Select Time</label>
+                    <select required>
+                        <option value="" data-key="booking_time_placeholder">Choose time</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-key="booking_type_label">Lesson Type</label>
+                    <select required>
+                        <option value="" data-key="booking_type_placeholder">Select lesson type</option>
+                        <option value="conversation">Conversation Practice</option>
+                        <option value="grammar">Grammar Focus</option>
+                        <option value="pronunciation">Pronunciation</option>
+                        <option value="business">Business English</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" data-key="booking_button">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script type="module">
+        import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js";Chatbot.init({ chatflowid: "529e790f-12e5-435b-a7f7-3fe43593c9c8", apiHost: "https://retopara-flowiseai.hf.space", })
+
+    </script>
+
+</body>
+
+</html>
